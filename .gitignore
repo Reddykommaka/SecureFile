@@ -1,0 +1,26 @@
+
+# Python environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Backup files
+*.bak
+
+# Local data and user files
+instance/
+uploads/
+encrypted_files/
+decrypted_files/
+*.db
+*.sqlite
+*.sqlite3
+*.enc
+
+# Environment variables
+.env
+.env.*
