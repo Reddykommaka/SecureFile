@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>SecureFile - Sclaria Project 02</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(260px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .encrypt {
+            background: #0369a1;
+        }
+
+        .decrypt {
+            background: #047857;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>SecureFile</h1>
+        <h2>File Encryption &amp; Decryption</h2>
+        <p>Sclaria Cybersecurity Internship - Project 02</p>
+        <p>Protect your files using AES-256-GCM.</p>
+    </header>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>Encrypt File</h2>
+
+            <form action="/encrypt"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="encrypt-file">Select File</label>
+                <input type="file"
+                       id="encrypt-file"
+                       name="file"
+                       required>
+
+                <label for="encrypt-password">Password</label>
+                <input type="password"
+                       id="encrypt-password"
+                       name="password"
+                       placeholder="Enter a strong password"
+                       autocomplete="new-password"
+                       required>
+
+                <button class="encrypt" type="submit">
+                    Encrypt &amp; Download
+                </button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Decrypt File</h2>
+
+            <form action="/decrypt"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="decrypt-file">Encrypted File</label>
+                <input type="file"
+                       id="decrypt-file"
+                       name="file"
+                       accept=".enc"
+                       required>
+
+                <label for="decrypt-password">Password</label>
+                <input type="password"
+                       id="decrypt-password"
+                       name="password"
+                       placeholder="Enter original password"
+                       autocomplete="off"
+                       required>
+
+                <button class="decrypt" type="submit">
+                    Decrypt &amp; Download
+                </button>
+            </form>
+        </section>
+
+    </div>
+
+
+<section class="card" style="margin-top: 25px;">
+    <h2>Activity History</h2>
+
+    <p>Recent encryption and decryption operations</p>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;
+                      text-align: left; font-size: 14px;">
+
+            <thead>
+                <tr style="background: #0f172a;">
+                    <th style="padding: 12px;">Operation</th>
+                    <th style="padding: 12px;">Filename</th>
+                    <th style="padding: 12px;">Size</th>
+                    <th style="padding: 12px;">Status</th>
+                    <th style="padding: 12px;">Time (UTC)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for activity in activities %}
+                <tr style="border-bottom: 1px solid #334155;">
+                    <td style="padding: 12px;">
+                        {{ activity.operation }}
+                    </td>
+                    <td style="padding: 12px;">
+                        {{ activity.filename }}
+                    </td>
+                    <td style="padding: 12px;">
+                        {{ activity.file_size }} B
+                    </td>
+                    <td style="padding: 12px;">
+                        {% if activity.status == "Success" %}
+                            <span style="color: #34d399;">
+                                Success
+                            </span>
+                        {% else %}
+                            <span style="color: #f87171;">
+                                Failed
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 12px;">
+                        {{ activity.timestamp }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="padding: 20px;
+                        text-align: center; color: #94a3b8;">
+                        No activity recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</section>
+
+    <footer>
+        AES-256-GCM | PBKDF2-HMAC-SHA256
+        <p>Developed by Reddy Prasad</p>
+        <p>Local cybersecurity learning project</p>
+    </footer>
+
+</div>
+</body>
+</html>
